@@ -1,17 +1,30 @@
 #ifndef LIST_H
 #define LIST_H
 
+#include <cstdlib>
 #include <stdlib.h>
 
 typedef struct _list_t {
   void *data;
   struct _list_t *next;
+  int size;
 } list_t;
+
+static inline list_t *push_head_item(list_t *list, void *data) {
+  list_t *tmp = (list_t *)malloc(sizeof(list_t));
+
+  tmp->data = data;
+  tmp->next = list;
+  list->size++;
+
+  return tmp;
+}
 
 static inline list_t *push_item(list_t *list, int position, void *data) {
   list_t *tmp = (list_t *)malloc(sizeof(list_t));
   tmp->data = data;
   tmp->next = NULL;
+  list->size++;
 
   if (position < 0) {
     return list;
@@ -76,6 +89,7 @@ static inline list_t *remove_item(list_t *list, int position) {
 
   list_t *del_list = current->next;
   current->next = del_list->next;
+  list->size--;
   free(del_list);
 
   return list;
